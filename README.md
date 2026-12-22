@@ -1,4 +1,6 @@
-# Telecom Customer Segmentation and Churn
+# Telecom Customer Segmentation & Churn Analysis
+
+Unsupervised clustering and decision tree classification on 3,150 telecom customers.
 
 **Question:** Can a phone company group its customers by how they use their phones, and do those groups differ in how likely they are to leave (churn)?
 
@@ -25,12 +27,19 @@
 
 - **Churn is concentrated in light users.** This held across all three clustering methods.
 - **The tree explains the groups.** It matched the KMeans groups for **97.3%** of test customers, against a **62.1%** baseline, using only 3 features: texts, calls and seconds of use.
-- **Adding churn as a feature is misleading.** KMeans then simply split off all 495 churners (100% churn vs 0%) and broke up the Texters group. That is a consequence of giving the model the answer, not a finding about behaviour.
+- **Adding churn as a feature is misleading.** KMeans then simply split off all 495 churners (100% churn vs 0%) and broke up the Texters group. That is a consequence of giving the model the answer, not a finding about behavior.
 
-## Limits
+## Limitations
 - Silhouette measures how well separated the groups are, not how useful they are to a business.
 - The tree reproduces labels that KMeans already assigned. It does not predict future churn.
-- The data covers a single cohort from one Iranian telecom company, so the results may not generalise.
+- The data covers a single cohort from one Iranian telecom company, so the results may not generalize.
 
-## Files
-- Telecom_Clusteting_&_Classification.ipynb`: full analysis notebook
+## How to run
+```bash
+pip install -r requirements.txt
+```
+Then open `Telecom_Clustering_&_Classification.ipynb` in Jupyter or Google Colab and run all cells. The notebook downloads the data from the UCI repository with `ucimlrepo`, so an internet connection is needed.
+
+## Repository structure
+- `Telecom_Clustering_&_Classification.ipynb`: full analysis notebook with saved outputs
+- `requirements.txt`: Python packages used by the notebook
